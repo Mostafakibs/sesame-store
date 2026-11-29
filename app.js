@@ -1,12 +1,13 @@
 const SHOP={name:'عالم سمسم',tagline:'كل اللي يسعد طفلك في مكان واحد',whatsapp:'201151400305'};
 fetch('products.json').then(r=>r.json()).then(d=>{
   const s=Object.assign({},SHOP,d.shop||{});
-  document.getElementById('name').textContent=s.name||'';
-  document.getElementById('tag').textContent=s.tagline||'';
+  const nm=document.getElementById('name');if(nm)nm.textContent=s.name||'';
+  const tg=document.getElementById('tag');if(tg)tg.textContent=s.tagline||'';
   const fn=document.getElementById('foot-name');if(fn)fn.textContent=s.name||'';
+  const cEl=document.getElementById('cats'),lEl=document.getElementById('list');
+  if(!cEl||!lEl)return;
   const ps=d.products||[];
   const cats=['الكل',...new Set(ps.map(p=>p.category).filter(Boolean))];let cur='الكل';
-  const cEl=document.getElementById('cats'),lEl=document.getElementById('list');
   const fmt=n=>Number(n).toLocaleString('ar-EG');
   const wa=p=>'https://wa.me/'+s.whatsapp+'?text='+encodeURIComponent('أهلًا '+s.name+'، عايز أستفسر عن: '+p.title+' ('+fmt(p.price)+' جنيه مصري). محتاج أعرف التوفر وتكلفة الشحن قبل التأكيد.');
   const rel=u=>String(u||'').replace(/^\//,'');
@@ -38,5 +39,6 @@ fetch('products.json').then(r=>r.json()).then(d=>{
   }
   draw();
 }).catch(()=>{
-  document.getElementById('list').innerHTML='<p class="mut">حصلت مشكلة في تحميل المنتجات. جرّب تحدّث الصفحة.</p>';
+  const lEl=document.getElementById('list');
+  if(lEl)lEl.innerHTML='<p class="mut">حصلت مشكلة في تحميل المنتجات. جرّب تحدّث الصفحة.</p>';
 });
