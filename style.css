@@ -180,6 +180,55 @@ main{max-width:920px;margin:0 auto;padding:22px 18px 30px}
 .wa-action{color:#fff;background:var(--wa);border:1px solid var(--wa)}
 @media(max-width:360px){.contact-number{flex-wrap:wrap;justify-content:center}.contact-actions{width:100%;justify-content:center}}
 
+/* ---------- Page nav ---------- */
+.pnav{
+  max-width:920px;margin:16px auto 0;padding:0 18px;
+  display:flex;gap:10px;
+}
+.pnav-link{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:0 18px;border-radius:999px;
+  border:2px solid var(--ring);background:#fff;color:var(--ink);
+  text-decoration:none;font-weight:800;font-size:15.5px;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.pnav-link:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(120,80,30,.12)}
+.pnav-link.on{
+  background:linear-gradient(135deg,var(--coral),#f5841f);
+  border-color:transparent;color:#fff;
+  box-shadow:0 8px 18px rgba(226,48,63,.3);
+}
+
+/* ---------- Homepage shop CTA ---------- */
+.shop-cta{
+  display:flex;align-items:center;gap:14px;
+  background:#fff;border:1.5px solid var(--ring);border-radius:20px;
+  padding:18px 20px;margin:4px 0 20px;text-decoration:none;color:var(--ink);
+  box-shadow:0 10px 26px rgba(120,80,30,.09);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.shop-cta:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(120,80,30,.16)}
+.shop-cta-ic{
+  font-size:26px;width:56px;height:56px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--sunny),#ffd66b);
+  border-radius:16px;
+}
+.shop-cta-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.shop-cta-tx b{font-size:18px;font-weight:900}
+.shop-cta-tx small{color:var(--muted);font-size:13.5px;font-weight:600}
+.shop-cta-arrow{
+  margin-inline-start:auto;font-size:34px;font-weight:900;line-height:1;
+  color:var(--coral);
+}
+
+/* ---------- Compact hero (products page) ---------- */
+.hero-sm{padding:22px 20px 46px}
+.logo-sm{width:84px;height:84px;margin-bottom:10px;box-shadow:0 8px 20px rgba(60,20,80,.25), 0 0 0 4px rgba(255,255,255,.35)}
+.page-sub{margin:4px 0 0;font-size:clamp(14px,3.4vw,16px);font-weight:700;opacity:.95}
+.more-link{color:var(--sky);font-weight:800;text-decoration:none}
+.more-link:hover{text-decoration:underline}
+
 /* ---------- Footer ---------- */
 .mut{color:var(--muted);text-align:center;margin:26px 0 8px}
 .small{font-size:12.5px}
